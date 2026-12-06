@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Details | College TechFest</title>
+<link rel="stylesheet" href="assets/style.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b1220;
+    color: #f4f7fb;
+    font-family: Arial, sans-serif;
+}
+
+.event-details {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+.back-link {
+    display: inline-block;
+    color: #b8f36b;
+    text-decoration: none;
+    margin-bottom: 22px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: white;
+    transform: translateX(-4px);
+}
+
+.event-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(125deg, #172b46, #111d2e 60%, #203b45);
+    border: 1px solid #30445d;
+    border-radius: 24px;
+    padding: 65px 55px;
+    margin-bottom: 30px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+}
+
+.event-hero::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background: #b8f36b;
+    opacity: 0.09;
+    border-radius: 50%;
+    right: -70px;
+    top: -100px;
+    filter: blur(5px);
+}
+
+.event-tag {
+    display: inline-block;
+    background: rgba(184,243,107,0.13);
+    color: #b8f36b;
+    border: 1px solid rgba(184,243,107,0.4);
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.event-hero h1 {
+    font-size: clamp(36px, 6vw, 58px);
+    margin: 22px 0 15px;
+    line-height: 1.1;
+    color: white;
+}
+
+.event-hero p {
+    color: #c6d2e1;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+.event-button {
+    display: inline-block;
+    background: #b8f36b;
+    color: #111d2e;
+    padding: 15px 27px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 22px;
+    transition: 0.3s;
+    box-shadow: 0 5px 18px rgba(184,243,107,0.2);
+}
+
+.event-button:hover {
+    background: white;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(184,243,107,0.3);
+}
+
+.section-heading {
+    margin: 38px 0 20px;
+}
+
+.section-heading span {
+    color: #b8f36b;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    margin-top: 8px;
+    color: white;
+}
+
+.event-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.info-card {
+    background: linear-gradient(145deg, #172438, #121e30);
+    border: 1px solid #2b3b51;
+    border-radius: 17px;
+    padding: 28px;
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    border-color: #b8f36b;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+}
+
+.card-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(184,243,107,0.12);
+    border-radius: 12px;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.info-card h2 {
+    color: #b8f36b;
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+.info-card p,
+.info-card li {
+    color: #c3cede;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.info-card ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.info-card li {
+    padding-left: 5px;
+    margin-bottom: 8px;
+}
+
+.schedule-card {
+    margin-top: 22px;
+    background: linear-gradient(100deg, #1c3044, #172438);
+    border: 1px solid #3b5369;
+    border-radius: 17px;
+    padding: 27px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.schedule-card .card-icon {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.schedule-card h2 {
+    color: #b8f36b;
+    margin-bottom: 8px;
+}
+
+.schedule-card p {
+    color: #c3cede;
+    line-height: 1.7;
+}
+
+.event-footer {
+    text-align: center;
+    margin-top: 45px;
+    padding: 30px 15px;
+    border-top: 1px solid #29394d;
+}
+
+.event-footer h2 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.event-footer p {
+    color: #aab8ca;
+}
+
+@media(max-width: 650px) {
+    .event-details {
+        margin: 20px auto;
+        padding: 14px;
+    }
+
+    .event-hero {
+        padding: 38px 24px;
+        border-radius: 17px;
+    }
+
+    .event-hero p {
+        font-size: 15px;
+    }
+
+    .event-info {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .info-card {
+        padding: 22px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .schedule-card {
+        align-items: flex-start;
+        padding: 22px;
+    }
+
+    .event-button {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="event-details">
+
+<a href="index.html#events" class="back-link">← Back to All Events</a>
+
+<section class="event-hero">
+    <span class="event-tag">COLLEGE TECHFEST 2026</span>
+    <h1 id="event-name">CodeSprint</h1>
+    <p id="event-description">
+        Turn real-world problems into working software solutions.
+    </p>
+    <a href="index.html#register" class="event-button">
+        Register Now →
+    </a>
+</section>
+
+<div class="section-heading">
+    <span>EVENT INFORMATION</span>
+    <h2>Everything You Need to Know</h2>
+</div>
+
+<div class="event-info">
+
+<section class="info-card">
+    <div class="card-icon">💡</div>
+    <h2>About the Event</h2>
+    <p id="about"></p>
+</section>
+
+<section class="info-card">
+    <div class="card-icon">🎓</div>
+    <h2>Eligibility</h2>
+    <ul id="eligibility"></ul>
+</section>
+
+<section class="info-card">
+    <div class="card-icon">📋</div>
+    <h2>Rules & Guidelines</h2>
+    <ul id="rules"></ul>
+</section>
+
+<section class="info-card">
+    <div class="card-icon">🏆</div>
+    <h2>Why Participate?</h2>
+    <p id="benefits">
+        Showcase your skills, learn something new, collaborate with others and experience the excitement of College TechFest 2026.
+    </p>
+</section>
+
+</div>
+
+<section class="schedule-card">
+    <div class="card-icon">📅</div>
+    <div>
+        <h2>Event Schedule</h2>
+        <p id="schedule">Event date and schedule will be announced soon. Stay tuned for updates!</p>
+    </div>
+</section>
+
+<footer class="event-footer">
+    <h2>Ready to Take the Challenge?</h2>
+    <p>Be a part of College TechFest 2026 and show what you can do.</p>
+    <a href="index.html#register" class="event-button">Join the Event →</a>
+</footer>
+
+</main>
+
+<script>
+const events = {
+    "CodeSprint": {
+        description: "Build software solutions under time pressure.",
+        about: "A programming competition where participants solve real-world problems and develop working software prototypes.",
+        eligibility: ["Open to college students.", "Teams of 2–4 members.", "Basic programming knowledge required."],
+        rules: ["Register before the deadline.", "Submit original work only.", "Follow the given time limit.", "Judges' decisions are final."]
+    },
+
+    "Pixel Perfect": {
+        description: "Create an amazing digital user experience.",
+        about: "A UI/UX design challenge where participants create accessible and attractive digital experiences.",
+        eligibility: ["Open to college students.", "Individual or teams of up to 3.", "Basic design knowledge recommended."],
+        rules: ["Follow the given design brief.", "Submit original designs.", "Meet the submission deadline.", "Judges' decisions are final."]
+    },
+
+    "InnovateX": {
+        description: "Turn creative ideas into practical solutions.",
+        about: "Present innovative ideas that solve campus or community problems.",
+        eligibility: ["Open to college students.", "Teams of 2–4 members.", "All academic branches welcome."],
+        rules: ["Present an original idea.", "Explain its practical use.", "Follow the presentation time limit.", "Judges' decisions are final."]
+    },
+
+    "Cyber Quest": {
+        description: "Challenge yourself with cybersecurity puzzles.",
+        about: "A beginner-friendly competition testing logical thinking and cybersecurity knowledge.",
+        eligibility: ["Open to college students.", "Individual participation.", "Basic computer knowledge recommended."],
+        rules: ["Work independently.", "Use only authorised challenge environments.", "Do not attack external systems.", "Follow competition instructions."]
+    },
+
+    "RoboRally": {
+        description: "Build, test and control your robot.",
+        about: "A robotics challenge where teams design and operate robots to complete assigned tasks.",
+        eligibility: ["Open to college students.", "Teams of 2–4 members.", "Basic robotics knowledge recommended."],
+        rules: ["Follow safety instructions.", "Use permitted components.", "Complete challenges within the time limit.", "Judges' decisions are final."]
+    },
+
+    "TechTalk Live": {
+        description: "Share your knowledge and inspire others.",
+        about: "Present a technology, project or emerging idea through an engaging short talk.",
+        eligibility: ["Open to college students.", "Individual or pair participation.", "Interest in technology and communication."],
+        rules: ["Prepare an original presentation.", "Follow the time limit.", "Maintain appropriate content.", "Judges' decisions are final."]
+    }
+};
+
+const params = new URLSearchParams(window.location.search);
+const eventName = params.get("event") || "CodeSprint";
+const event = events[eventName] || events["CodeSprint"];
+
+document.title = eventName + " | College TechFest";
+
+document.getElementById("event-name").textContent = eventName;
+document.getElementById("event-description").textContent = event.description;
+document.getElementById("about").textContent = event.about;
+
+function addItems(id, items) {
+    const list = document.getElementById(id);
+    list.innerHTML = "";
+
+    items.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+    });
+}
+
+addItems("eligibility", event.eligibility);
+addItems("rules", event.rules);
+</script>
+
+</body>
+</html>
